@@ -1,0 +1,49 @@
+name: Publish sanitized runtime SIF
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Install Apptainer
+        run: |
+          set -euo pipefail
+          sudo add-apt-repository -y ppa:apptainer/ppa
+          sudo apt-get update
+          sudo apt-get install -y apptainer
+          apptainer version
+
+      - name: Download and verify the fixed SIF
+        run: |
+          set -euo pipefail
+          available=$(df -PB1 "$RUNNER_TEMP" | awk 'NR == 2 {print $4}')
+          test "$available" -ge 8000000000
+          mkdir -p "$RUNNER_TEMP/runtime"
+          gh release download 20261203-sif-v1 --repo "$GITHUB_REPOSITORY" \
+            --pattern 'release-part-*' --dir "$RUNNER_TEMP/runtime"
+          cd "$RUNNER_TEMP/runtime"
+          test "$(find . -maxdepth 1 -name 'release-part-*' | wc -l)" -eq 2
+          printf '%s  %s\n' 'bd2d0da1da637e82406257bf0646d2aa9a0f7c0003cb2f2fad8c7986b4659450' release-part-00 '9f6574f364b215231cb653f58b6bcb03006bd8609b683400c73a97fbc0c9fc1c' release-part-01 | sha256sum -c -
+          cat release-part-00 release-part-01 > flow-common.sif
+          rm -- release-part-00 release-part-01
+          printf '%s  %s\n' '941b96dba4055d635f2dd3a3996ce168ef0b630c1c91c9c6c6e235337f0fc2b8' flow-common.sif | sha256sum -c -
+          apptainer sif list flow-common.sif
+
+      - name: Publish one dedicated GHCR package
+        run: |
+          set -euo pipefail
+          authfile="$RUNNER_TEMP/ghcr-auth.json"
+          trap 'rm -f -- "$authfile"' EXIT
+          printf '%s' "$GH_TOKEN" | apptainer registry login \
+            --username "$GITHUB_ACTOR" --password-stdin --authfile "$authfile" oras://ghcr.io
+          apptainer push --authfile "$authfile" "$RUNNER_TEMP/runtime/flow-common.sif" \
+            oras://ghcr.io/alanzee/flow-common-runtime-sif-20261203:20261203-sif-v1
