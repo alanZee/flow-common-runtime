@@ -1,8 +1,10 @@
 # Flow Common Runtime SIF
 
-This repository distributes one Linux amd64 Apptainer SIF with separate CPU CFD and CUDA AI Python environments. It contains general runtime libraries, not project source code, datasets, trained weights, or credentials. Its optional nvmath/cuDSS sparse-direct dependency is supplied separately by the user.
+This repository is the public distribution entry for one Linux amd64 Apptainer SIF with separate CPU CFD and CUDA AI Python environments. It contains general runtime libraries, not project source code, datasets, trained weights, or credentials. Its optional nvmath/cuDSS sparse-direct dependency is supplied separately by the user.
 
-The image is distributed through GHCR as an Apptainer ORAS artifact. Once the release is published and made public, retrieve it with:
+Status on 2026-12-03: the sanitized SIF candidate passed CPU import, single-node two-rank MPI with the isolated launcher, and CUDA/cuDSS smoke checks through the AI role launcher. The GHCR tag has not yet been published. The pull command below becomes available after publication. The manual workflow requires two checked temporary Release assets before it is run.
+
+Once the image is published and made public through GHCR as an Apptainer ORAS artifact, retrieve it with:
 
 ```sh
 apptainer pull flow-common.sif oras://ghcr.io/alanzee/flow-common-runtime-sif-20261203:20261203-sif-v1
