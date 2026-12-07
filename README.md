@@ -15,7 +15,7 @@ cat cu126-v2-part-00 cu126-v2-part-01 cu126-v2-part-02 > flow-common-cu126-v2.si
 printf '%s  %s\n' e0d2af8eebae2e7e131284698f0cb14b88392327c157c9298fd6be3ba5e77be8 flow-common-cu126-v2.sif | sha256sum -c -
 ```
 
-The image contains English-first, Chinese-second `/PUBLIC_README.md` and `/THIRD_PARTY_NOTICES.md`; original third-party license texts remain unchanged. This release changes those two first-party documents and their `/opt/recipe/` copies, not the intended runtime stack. It contains PyTorch 2.11.0+cu126 and CUDA 12.6 dependencies. The image does not bundle project source, datasets, model weights, credentials, or optional cuDSS/nvmath libraries. Bind application source and data separately. A CUDA 12.6-compatible host driver is required. The exact verification scope for v2 is recorded in its Release notes; a runtime check does not establish CFD accuracy or application-wide compatibility.
+The image contains English-first, Chinese-second `/PUBLIC_README.md` and `/THIRD_PARTY_NOTICES.md`; original third-party license texts remain unchanged. This release changes those two first-party documents and their `/opt/recipe/` copies, not the intended runtime stack. It contains PyTorch 2.11.0+cu126 and CUDA 12.6 dependencies. The image does not bundle project source, datasets, model weights, credentials, or optional cuDSS/nvmath libraries. Bind application source and data separately. A CUDA 12.6-compatible host driver is required. The exact v2 SIF also completed two fixed two-dimensional engineering feedback loops on an RTX 4060 Ti under Apptainer, with separately bound application source and CUDA 12 cuDSS/nvmath: CUDA policy to CPU Nek for two decisions (408 native steps), and same-process CUDA policy with PhiFlow Mesh for two full 0.025 s intervals (5,000 steps). Fresh untrained policies were used; the Release notes give the verification scope and scientific limits.
 
 The earlier [CUDA 12.6 v1 Release](https://github.com/alanZee/flow-common-runtime/releases/tag/20261207-cu126-sif-v1) remains available with its original image SHA-256 `9d848dea6e1124069eea043ff85806bedad4d28ed7c99b5c68914dbc4e54669a`. Its image-internal first-party documents are English only; it is retained for reproducibility.
 
@@ -70,7 +70,7 @@ cat cu126-v2-part-00 cu126-v2-part-01 cu126-v2-part-02 > flow-common-cu126-v2.si
 printf '%s  %s\n' e0d2af8eebae2e7e131284698f0cb14b88392327c157c9298fd6be3ba5e77be8 flow-common-cu126-v2.sif | sha256sum -c -
 ```
 
-镜像内的 `/PUBLIC_README.md` 和 `/THIRD_PARTY_NOTICES.md` 均为英文在前、中文在后；第三方原始许可文本保持不变。此版只改变这两份自有文档及其 `/opt/recipe/` 副本，不改变预期运行软件栈。镜像包含 PyTorch 2.11.0+cu126 和 CUDA 12.6 依赖，不内置项目源码、数据集、模型权重、凭据或可选的 cuDSS/nvmath 库。应用源码与数据须另行绑定。宿主驱动须兼容 CUDA 12.6。v2 的实际验证范围见 Release 说明；运行环境检查不证明 CFD 精度或所有应用兼容。
+镜像内的 `/PUBLIC_README.md` 和 `/THIRD_PARTY_NOTICES.md` 均为英文在前、中文在后；第三方原始许可文本保持不变。此版只改变这两份自有文档及其 `/opt/recipe/` 副本，不改变预期运行软件栈。镜像包含 PyTorch 2.11.0+cu126 和 CUDA 12.6 依赖，不内置项目源码、数据集、模型权重、凭据或可选的 cuDSS/nvmath 库。应用源码与数据须另行绑定。宿主驱动须兼容 CUDA 12.6。准确 v2 SIF 还在 Apptainer 与 RTX 4060 Ti 上直接完成两条固定二维工程反馈闭环，应用源码与 CUDA 12 cuDSS/nvmath 另行绑定：CUDA 策略驱动 CPU Nek 两次决策（408 个原生步），同进程 CUDA 策略与 PhiFlow Mesh 运行两个完整 0.025 s 区间（5,000 步）。策略均为新建未训练权重；实际验证范围与科学限界见 Release 说明。
 
 早先的 [CUDA 12.6 v1 版本](https://github.com/alanZee/flow-common-runtime/releases/tag/20261207-cu126-sif-v1) 保留原镜像 SHA-256 `9d848dea6e1124069eea043ff85806bedad4d28ed7c99b5c68914dbc4e54669a`。它的镜像内部自有文档仅有英文，保留该版本以便复现。
 
