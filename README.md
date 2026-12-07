@@ -32,7 +32,7 @@ cat cu126-part-00 cu126-part-01 cu126-part-02 > flow-common-cu126.sif
 printf '%s  %s\n' 9d848dea6e1124069eea043ff85806bedad4d28ed7c99b5c68914dbc4e54669a flow-common-cu126.sif | sha256sum -c -
 ```
 
-This variant uses PyTorch 2.11.0+cu126 and official CUDA 12.6 Python dependencies. The completed SIF passed its CPU role check and single-node two-rank MPI check; on a host with an NVIDIA 560.35.05 driver and RTX 4060 Ti, CUDA FP64 backward and the fixed two-frame, untrained LaPON consumer passed. These are runtime and interface checks, not CFD or model-accuracy results. The CUDA 13 release's external cuDSS result does not qualify this variant's optional cuDSS binding.
+This variant uses PyTorch 2.11.0+cu126 and official CUDA 12.6 Python dependencies. The completed SIF passed its CPU role check and single-node two-rank MPI check; on a host with an NVIDIA 560.35.05 driver and RTX 4060 Ti, CUDA FP64 backward and the fixed two-frame, untrained LaPON consumer passed. With separately bound application source and CUDA 12 cuDSS/nvmath, an engineering run also completed two policy-feedback decisions with CPU Nek CFD (408 native steps) and, separately, two 0.025 s intervals of same-process GPU PhiFlow and GPU policy (5,000 steps). These runs used this exact v1 image. They show bounded interface operation, not CFD accuracy, trained-model capacity, or control efficacy.
 
 ## CUDA 13 variant
 
@@ -87,7 +87,7 @@ cat cu126-part-00 cu126-part-01 cu126-part-02 > flow-common-cu126.sif
 printf '%s  %s\n' 9d848dea6e1124069eea043ff85806bedad4d28ed7c99b5c68914dbc4e54669a flow-common-cu126.sif | sha256sum -c -
 ```
 
-该版使用 PyTorch `2.11.0+cu126` 与 CUDA 12.6 运行依赖。已通过 CPU 角色、单节点双进程 MPI、驱动 `560.35.05` 的 RTX 4060 Ti 上 FP64 CUDA 反传和固定两帧未训练 LaPON 前向。这些是运行环境与接口检查，不是 CFD 精度或模型效果证明；旧 CUDA 13 镜像的外绑 cuDSS 结果不能算作本版本的 cuDSS 验收。
+该版使用 PyTorch `2.11.0+cu126` 与 CUDA 12.6 运行依赖。已通过 CPU 角色、单节点双进程 MPI、驱动 `560.35.05` 的 RTX 4060 Ti 上 FP64 CUDA 反传和固定两帧未训练 LaPON 前向。另在外绑应用源码及 CUDA 12 cuDSS/nvmath 后，工程运行完成 GPU 策略与 CPU Nek CFD 的两次真实反馈（408 个原生步），以及另一条同进程 GPU PhiFlow 与 GPU 策略的两个 0.025 s 区间（共 5,000 步）。这两条运行使用此准确 v1 镜像，只证明有限接口运行，不证明 CFD 精度、训练模型容量或控制收益。
 
 ## CUDA 13 版本
 
